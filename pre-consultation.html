@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Private page: sent by email after a consultation is booked. Keep out of search results. -->
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Client Information Form | Campos Law Practice</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="pre-consultation.css" />
+  <script defer src="pre-consultation.js"></script>
+  <link rel="icon" href="img/clp.ico">
+</head>
+<body>
+  <!-- ===== HEADER ===== -->
+  <header class="top-header">
+    <div class="topbar">
+      <div class="contact-top">
+        <div class="contact-items">
+          <div class="contact-item">
+            <span class="icon">📍</span>
+            <span>Sunshine Coast, QLD, Australia</span>
+          </div>
+          <div class="contact-item">
+            <span class="icon">☎</span>
+            <a href="tel:+61432006005">+61 432 006 005</a>
+          </div>
+          <div class="contact-item">
+            <span class="icon">✉️</span>
+            <a href="mailto:info@camposlawpractice.com.au">info@camposlawpractice.com.au</a>
+          </div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="lang-switch">
+          <button type="button" id="en-btn" class="lang-btn active" title="English" aria-label="Switch to English">
+            <img src="img/flag-au.svg" alt="EN" class="flag-mini">
+          </button>
+          <button type="button" id="pt-btn" class="lang-btn" title="Português" aria-label="Mudar para Português">
+            <img src="img/flag-br.svg" alt="PT" class="flag-mini">
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="navbar pc-navbar">
+      <a href="/" class="brand pc-brand">
+        <img src="img/logoclp.jpg" alt="Campos Law Practice Logo" class="logo-large" />
+        <div class="brand-text">
+          <h1>Campos Law Practice</h1>
+          <p>Migration Law</p>
+        </div>
+      </a>
+      <a href="https://www.qls.com.au/register-of-solicitors/gilmara-campos-alves-de-melo" target="_blank" rel="noopener noreferrer"><img src="img/qls-member.png" alt="Queensland Law Society Member" class="qls-logo-nav" /></a>
+    </nav>
+  </header>
+
+  <main class="pc-wrap">
+    <section class="pc-intro">
+      <h1 data-pt="Ficha de Informações do Cliente – Pré-consulta">Client Information Form – Pre-consultation</h1>
+      <p data-pt="Por favor, preencha este formulário antes da sua consulta. As informações ajudarão a entender a sua situação e a aproveitar melhor o tempo da consulta.">Please complete this form prior to your consultation. The information you provide will assist us in understanding your circumstances and will help maximise the time of your consultation.</p>
+      <p data-pt="Todas as informações serão tratadas com estrita confidencialidade, de acordo com as nossas obrigações profissionais.">All information provided will be treated as strictly confidential in accordance with our professional obligations.</p>
+    </section>
+
+    <form id="pre-form" action="https://formspree.io/f/mzegzbda" method="POST">
+      <input type="hidden" name="_subject" value="New pre-consultation form – Campos Law Practice">
+      <input type="hidden" name="form_type" value="Pre-consultation client information form">
+      <input type="hidden" name="language" id="form-language" value="en">
+      <!-- honeypot: real visitors never see or fill this -->
+      <input type="text" name="_gotcha" class="pc-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <!-- 1 -->
+      <section class="pc-card">
+        <h2><span class="pc-num">1</span><span data-pt="Dados do cliente">Client details</span></h2>
+        <div class="pc-field">
+          <label for="full_name" data-pt="Nome completo (como aparece no passaporte)">Full name (as shown in your passport)</label>
+          <input type="text" id="full_name" name="full_name" autocomplete="name" required>
+        </div>
+        <div class="pc-row">
+          <div class="pc-field">
+            <label for="date_of_birth" data-pt="Data de nascimento">Date of birth</label>
+            <input type="date" id="date_of_birth" name="date_of_birth" required>
+          </div>
+          <div class="pc-field">
+            <label for="nationality" data-pt="Nacionalidade / cidadania(s)">Nationality / citizenship(s)</label>
+            <input type="text" id="nationality" name="nationality" required>
+          </div>
+        </div>
+        <div class="pc-row">
+          <div class="pc-field">
+            <label for="phone" data-pt="Telefone de contato">Contact telephone number</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" required>
+          </div>
+          <div class="pc-field">
+            <label for="email" data-pt="E-mail">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="pc-field">
+          <label for="address" data-pt="Endereço">Address</label>
+          <input type="text" id="address" name="address" autocomplete="street-address">
+        </div>
+      </section>
+
+      <!-- 2 -->
+      <section class="pc-card">
+        <h2><span class="pc-num">2</span><span data-pt="Natureza da sua consulta">Nature of your enquiry</span></h2>
+        <fieldset class="pc-group">
+          <legend data-pt="Indique o tipo de assistência migratória que procura (marque todas que se aplicam):">Please indicate the type of migration assistance you are seeking (tick all that apply):</legend>
+          <label class="pc-opt"><input type="checkbox" name="enquiry_type" value="Skilled migration"><span data-pt="Migração qualificada">Skilled migration</span></label>
+          <label class="pc-opt"><input type="checkbox" name="enquiry_type" value="Partner / family visa"><span data-pt="Visto de parceiro(a) / família">Partner / family visa</span></label>
+          <label class="pc-opt"><input type="checkbox" name="enquiry_type" value="Employer-sponsored visa"><span data-pt="Visto patrocinado por empregador">Employer-sponsored visa</span></label>
+          <label class="pc-opt"><input type="checkbox" name="enquiry_type" value="Student visa"><span data-pt="Visto de estudante">Student visa</span></label>
+          <label class="pc-opt"><input type="checkbox" name="enquiry_type" value="Visitor visa"><span data-pt="Visto de visitante">Visitor visa</span></label>
+          <label class="pc-opt"><input type="checkbox" name="enquiry_type" value="Other"><span data-pt="Outro (especifique)">Other (please specify)</span></label>
+        </fieldset>
+        <div class="pc-field pc-cond" data-show-when="enquiry_type=Other" hidden>
+          <input type="text" name="enquiry_type_other" aria-label="Other (please specify)" data-pt-placeholder="Especifique" placeholder="Please specify">
+        </div>
+        <div class="pc-field">
+          <label for="situation" data-pt="Descreva brevemente a sua situação e a assistência que procura:">Please provide a brief description of your situation and the assistance you are seeking:</label>
+          <textarea id="situation" name="situation_description" rows="5"></textarea>
+        </div>
+      </section>
+
+      <!-- 3 -->
+      <section class="pc-card">
+        <h2><span class="pc-num">3</span><span data-pt="Situação atual de visto e viagens">Current visa and travel status</span></h2>
+        <fieldset class="pc-group">
+          <legend data-pt="Você está atualmente na Austrália?">Are you currently in Australia?</legend>
+          <label class="pc-opt"><input type="radio" name="currently_in_australia" value="Yes" required><span data-pt="Sim">Yes</span></label>
+          <label class="pc-opt"><input type="radio" name="currently_in_australia" value="No"><span data-pt="Não">No</span></label>
+        </fieldset>
+
+        <div class="pc-cond" data-show-when="currently_in_australia=Yes" hidden>
+          <div class="pc-row">
+            <div class="pc-field">
+              <label for="first_arrival" data-pt="Se sim, quando chegou à Austrália pela primeira vez?">If yes, when did you first arrive in Australia?</label>
+              <input type="date" id="first_arrival" name="first_arrival_in_australia">
+            </div>
+            <div class="pc-field">
+              <label for="visa_subclass" data-pt="Subclasse do visto atual (se aplicável)">Current visa subclass (if applicable)</label>
+              <input type="text" id="visa_subclass" name="current_visa_subclass">
+            </div>
+          </div>
+        </div>
+
+        <fieldset class="pc-group pc-cond" data-show-when="currently_in_australia=No" hidden>
+          <legend data-pt="Se não, você já teve um visto australiano?">If no, have you previously held an Australian visa?</legend>
+          <label class="pc-opt"><input type="radio" name="previously_held_au_visa" value="Yes"><span data-pt="Sim">Yes</span></label>
+          <label class="pc-opt"><input type="radio" name="previously_held_au_visa" value="No"><span data-pt="Não">No</span></label>
+        </fieldset>
+
+        <fieldset class="pc-group">
+          <legend data-pt="Você já teve um visto australiano, ou de outro país, negado ou cancelado?">Have you ever had an Australian visa, or a visa issued by another country, refused or cancelled?</legend>
+          <label class="pc-opt"><input type="radio" name="visa_refused_or_cancelled" value="Yes" required><span data-pt="Sim">Yes</span></label>
+          <label class="pc-opt"><input type="radio" name="visa_refused_or_cancelled" value="No"><span data-pt="Não">No</span></label>
+        </fieldset>
+        <div class="pc-field pc-cond" data-show-when="visa_refused_or_cancelled=Yes" hidden>
+          <label for="refusal_details" data-pt="Se sim, informe brevemente os detalhes (tipo de visto, data e motivo):">If yes, please provide brief details (visa type, date and reason):</label>
+          <textarea id="refusal_details" name="refusal_details" rows="4"></textarea>
+        </div>
+      </section>
+
+      <!-- 4 -->
+      <section class="pc-card">
+        <h2><span class="pc-num">4</span><span data-pt="Resumo de formação e experiência profissional">Education and employment summary</span></h2>
+        <div class="pc-field">
+          <label for="qualification" data-pt="Maior qualificação obtida (incluindo área de estudo e instituição)">Highest qualification obtained (including field of study and institution)</label>
+          <input type="text" id="qualification" name="highest_qualification">
+        </div>
+        <div class="pc-field">
+          <label for="occupation" data-pt="Ocupação atual ou mais recente">Current or most recent occupation</label>
+          <input type="text" id="occupation" name="current_or_recent_occupation">
+        </div>
+        <div class="pc-field">
+          <label for="experience" data-pt="Anos de experiência profissional relevante">Number of years of relevant work experience</label>
+          <input type="text" id="experience" name="years_of_experience" inputmode="decimal">
+        </div>
+        <div class="pc-field">
+          <label for="additional_info" data-pt="Informações adicionais que considere relevantes para o seu caminho migratório:">Please provide any additional information you believe may be relevant to your potential migration pathway:</label>
+          <textarea id="additional_info" name="additional_information" rows="4"></textarea>
+        </div>
+      </section>
+
+      <!-- 5 -->
+      <section class="pc-card">
+        <h2><span class="pc-num">5</span><span data-pt="Proficiência em inglês">English language proficiency</span></h2>
+        <fieldset class="pc-group">
+          <legend data-pt="Você já fez algum teste de inglês (por exemplo IELTS, PTE, TOEFL ou equivalente)?">Have you completed an English language test (for example IELTS, PTE, TOEFL or equivalent)?</legend>
+          <label class="pc-opt"><input type="radio" name="english_test_completed" value="Yes" required><span data-pt="Sim">Yes</span></label>
+          <label class="pc-opt"><input type="radio" name="english_test_completed" value="No"><span data-pt="Não">No</span></label>
+        </fieldset>
+
+        <div class="pc-cond" data-show-when="english_test_completed=Yes" hidden>
+          <div class="pc-row">
+            <div class="pc-field">
+              <label for="test_type" data-pt="Tipo de teste">Test type</label>
+              <input type="text" id="test_type" name="english_test_type">
+            </div>
+            <div class="pc-field">
+              <label for="test_date" data-pt="Data do teste">Test date</label>
+              <input type="date" id="test_date" name="english_test_date">
+            </div>
+            <div class="pc-field">
+              <label for="test_overall" data-pt="Nota geral">Overall score</label>
+              <input type="text" id="test_overall" name="english_overall_score">
+            </div>
+          </div>
+          <p class="pc-sublabel" data-pt="Notas individuais">Individual scores</p>
+          <div class="pc-scores">
+            <div class="pc-field">
+              <label for="score_w" data-pt="Escrita">Writing</label>
+              <input type="text" id="score_w" name="english_writing">
+            </div>
+            <div class="pc-field">
+              <label for="score_s" data-pt="Fala">Speaking</label>
+              <input type="text" id="score_s" name="english_speaking">
+            </div>
+            <div class="pc-field">
+              <label for="score_l" data-pt="Compreensão oral">Listening</label>
+              <input type="text" id="score_l" name="english_listening">
+            </div>
+            <div class="pc-field">
+              <label for="score_r" data-pt="Leitura">Reading</label>
+              <input type="text" id="score_r" name="english_reading">
+            </div>
+          </div>
+        </div>
+
+        <div class="pc-field pc-cond" data-show-when="english_test_completed=No" hidden>
+          <label for="english_level" data-pt="Se não, descreva o seu nível atual de inglês:">If no, please describe your current English level:</label>
+          <textarea id="english_level" name="english_level_description" rows="3"></textarea>
+        </div>
+      </section>
+
+      <!-- 6 -->
+      <section class="pc-card">
+        <h2><span class="pc-num">6</span><span data-pt="Dados familiares">Family details</span></h2>
+        <fieldset class="pc-group">
+          <legend data-pt="Estado civil">Marital status</legend>
+          <label class="pc-opt"><input type="radio" name="marital_status" value="Single" required><span data-pt="Solteiro(a)">Single</span></label>
+          <label class="pc-opt"><input type="radio" name="marital_status" value="Married"><span data-pt="Casado(a)">Married</span></label>
+          <label class="pc-opt"><input type="radio" name="marital_status" value="De facto"><span data-pt="União estável (de facto)">De facto</span></label>
+        </fieldset>
+        <fieldset class="pc-group">
+          <legend data-pt="Você tem filhos?">Do you have any children?</legend>
+          <label class="pc-opt"><input type="radio" name="has_children" value="Yes" required><span data-pt="Sim">Yes</span></label>
+          <label class="pc-opt"><input type="radio" name="has_children" value="No"><span data-pt="Não">No</span></label>
+        </fieldset>
+        <p class="pc-note" data-pt="(Se sim, mais detalhes poderão ser solicitados durante a consulta.)">(If yes, further details may be requested during your consultation.)</p>
+      </section>
+
+      <!-- 7 -->
+      <section class="pc-card">
+        <h2><span class="pc-num">7</span><span data-pt="Informações de saúde e caráter">Health and character information</span></h2>
+        <fieldset class="pc-group">
+          <legend data-pt="Você tem algum problema de saúde conhecido que possa ser relevante para um pedido de visto?">Do you have any known health conditions that may be relevant to a visa application?</legend>
+          <label class="pc-opt"><input type="radio" name="health_conditions" value="Yes" required><span data-pt="Sim">Yes</span></label>
+          <label class="pc-opt"><input type="radio" name="health_conditions" value="No"><span data-pt="Não">No</span></label>
+        </fieldset>
+        <fieldset class="pc-group">
+          <legend data-pt="Você já foi acusado(a) ou condenado(a) por alguma infração penal em qualquer país?">Have you ever been charged with, or convicted of, a criminal offence in any country?</legend>
+          <label class="pc-opt"><input type="radio" name="criminal_charges" value="Yes" required><span data-pt="Sim">Yes</span></label>
+          <label class="pc-opt"><input type="radio" name="criminal_charges" value="No"><span data-pt="Não">No</span></label>
+        </fieldset>
+        <p class="pc-note" data-pt="(Se respondeu “Sim” a qualquer uma das perguntas, mais detalhes serão solicitados durante a consulta. Não é necessário descrevê-los aqui.)">(If you answered “Yes” to either question, further details will be requested during your consultation. You do not need to describe them here.)</p>
+      </section>
+
+      <!-- 8 -->
+      <section class="pc-card">
+        <h2><span class="pc-num">8</span><span data-pt="Como conheceu a Campos Law Practice?">How did you hear about Campos Law Practice?</span></h2>
+        <fieldset class="pc-group">
+          <legend class="pc-sr">How did you hear about Campos Law Practice?</legend>
+          <label class="pc-opt"><input type="radio" name="how_did_you_hear" value="Referral"><span data-pt="Indicação">Referral</span></label>
+          <label class="pc-opt"><input type="radio" name="how_did_you_hear" value="Website / online search"><span data-pt="Site / busca online">Website / online search</span></label>
+          <label class="pc-opt"><input type="radio" name="how_did_you_hear" value="Social media"><span data-pt="Redes sociais">Social media</span></label>
+          <label class="pc-opt"><input type="radio" name="how_did_you_hear" value="Event or seminar"><span data-pt="Evento ou seminário">Event or seminar</span></label>
+          <label class="pc-opt"><input type="radio" name="how_did_you_hear" value="Other"><span data-pt="Outro">Other</span></label>
+        </fieldset>
+        <div class="pc-field pc-cond" data-show-when="how_did_you_hear=Other" hidden>
+          <input type="text" name="how_did_you_hear_other" aria-label="Other" data-pt-placeholder="Especifique" placeholder="Please specify">
+        </div>
+      </section>
+
+      <!-- 9 -->
+      <section class="pc-card">
+        <h2><span class="pc-num">9</span><span data-pt="Objetivos da consulta">Consultation objectives</span></h2>
+        <fieldset class="pc-group">
+          <legend data-pt="O que você gostaria de alcançar com a consulta?">What would you like to achieve from the consultation?</legend>
+          <label class="pc-opt"><input type="checkbox" name="objectives" value="Eligibility assessment"><span data-pt="Avaliação de elegibilidade">Eligibility assessment</span></label>
+          <label class="pc-opt"><input type="checkbox" name="objectives" value="Advice regarding visa options"><span data-pt="Orientação sobre opções de visto">Advice regarding visa options</span></label>
+          <label class="pc-opt"><input type="checkbox" name="objectives" value="Review of current application"><span data-pt="Revisão de pedido em andamento">Review of current application</span></label>
+          <label class="pc-opt"><input type="checkbox" name="objectives" value="Review of refusal or cancellation decision"><span data-pt="Revisão de decisão de recusa ou cancelamento">Review of refusal or cancellation decision</span></label>
+          <label class="pc-opt"><input type="checkbox" name="objectives" value="Assistance with nomination or sponsorship"><span data-pt="Assistência com nomeação ou patrocínio">Assistance with nomination or sponsorship</span></label>
+          <label class="pc-opt"><input type="checkbox" name="objectives" value="Other"><span data-pt="Outro">Other</span></label>
+        </fieldset>
+        <div class="pc-field pc-cond" data-show-when="objectives=Other" hidden>
+          <input type="text" name="objectives_other" aria-label="Other" data-pt-placeholder="Especifique" placeholder="Please specify">
+        </div>
+      </section>
+
+      <!-- 10 -->
+      <section class="pc-card">
+        <h2><span class="pc-num">10</span><span data-pt="Declaração">Declaration</span></h2>
+        <label class="pc-opt pc-declare"><input type="checkbox" name="declaration_confirmed" value="Confirmed" required><span data-pt="Confirmo que as informações fornecidas neste formulário são verdadeiras e corretas, de acordo com o meu conhecimento.">I confirm that the information provided in this form is true and correct to the best of my knowledge.</span></label>
+        <label class="pc-opt pc-declare"><input type="checkbox" name="declaration_preliminary" value="Understood" required><span data-pt="Entendo que este formulário é preenchido apenas para fins de avaliação preliminar e não constitui aconselhamento jurídico ou migratório, nem o protocolo de qualquer pedido de visto.">I understand that this form is completed for preliminary assessment purposes only and does not constitute legal or migration advice, nor does it amount to the lodgement of any visa application.</span></label>
+        <label class="pc-opt pc-declare"><input type="checkbox" name="consent_to_collection" value="Consented" required><span data-pt="Autorizo a Campos Law Practice a coletar e usar estas informações para preparar a minha consulta. Entendo que o formulário é enviado ao escritório por meio de um serviço de formulários online (Formspree).">I consent to Campos Law Practice collecting and using this information to prepare for my consultation. I understand the form is delivered to the practice through an online form service (Formspree).</span></label>
+
+        <div class="pc-row">
+          <div class="pc-field">
+            <label for="signature_name" data-pt="Assinatura (digite o seu nome completo)">Signature (type your full name)</label>
+            <input type="text" id="signature_name" name="signature_name" required>
+          </div>
+          <div class="pc-field">
+            <label for="declaration_date" data-pt="Data">Date</label>
+            <input type="date" id="declaration_date" name="declaration_date" readonly required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn pc-submit" id="pc-submit" data-pt="Enviar formulário">Submit form</button>
+        <p id="pc-status" role="status" aria-live="polite"></p>
+      </section>
+    </form>
+
+    <section id="pc-thanks" class="pc-intro pc-thanks" hidden>
+      <h2 data-pt="Obrigado!">Thank you!</h2>
+      <p data-pt="Recebemos o seu formulário. Entraremos em contato por e-mail antes da sua consulta, se necessário.">We have received your form. We will contact you by email before your consultation if anything further is needed.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Campos Law Practice. All rights reserved.</p>
+  </footer>
+</body>
+</html>
