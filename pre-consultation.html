@@ -84,11 +84,10 @@
           </div>
           <div class="pc-field">
             <label for="nationality" data-pt="Nacionalidade / cidadania(s)">Nationality / citizenship(s)</label>
-            <select id="nationality" aria-describedby="nationality-hint" required>
-              <option value="" data-pt="Selecione um país">Select a country</option>
+            <select id="nationality" required>
+              <option value="" data-pt="Selecione um ou mais países">Select one or more countries</option>
             </select>
             <input type="hidden" name="nationality" id="nationality-value">
-            <p class="pc-note" id="nationality-hint" data-pt="Você pode escolher mais de um.">You can choose more than one.</p>
             <ul class="pc-chips" id="nationality-chips"></ul>
           </div>
         </div>
@@ -96,9 +95,12 @@
           <div class="pc-field">
             <label for="phone" data-pt="Telefone de contato">Contact telephone number</label>
             <div class="pc-phone">
-              <select id="phone_country" aria-label="Country code"></select>
+              <div class="pc-code">
+                <span id="phone_code_label" aria-hidden="true"></span>
+                <select id="phone_country" aria-label="Country code"></select>
+              </div>
               <input type="tel" id="phone_ddd" aria-label="DDD" placeholder="DDD" inputmode="numeric" maxlength="2" hidden disabled>
-              <input type="tel" id="phone" autocomplete="tel-national">
+              <input type="tel" id="phone" autocomplete="tel-national" data-lpignore="true">
             </div>
             <input type="hidden" name="phone" id="phone-value">
           </div>

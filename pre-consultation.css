@@ -117,7 +117,39 @@ body { background: #f6f7f9; }
 }
 
 .pc-phone { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-#pre-form .pc-phone select { width: 7.5rem; flex: 0 0 auto; }
+.pc-code {
+  position: relative;
+  flex: 0 0 auto;
+  min-width: 7rem;
+  display: flex;
+  align-items: center;
+  padding: 0 1.75rem 0 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fff;
+  white-space: nowrap;
+}
+.pc-code::after {
+  content: "";
+  position: absolute;
+  right: 0.75rem;
+  width: 0.4rem;
+  height: 0.4rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-25%) rotate(45deg);
+}
+.pc-code:focus-within { outline: 2px solid var(--accent-color); }
+#pre-form .pc-code select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
 #pre-form .pc-phone input { min-width: 0; margin: 0; }
 #pre-form .pc-phone #phone_ddd { width: 4.2rem; flex: 0 0 auto; }
 #pre-form .pc-phone #phone_ddd[hidden] { display: none; }
@@ -131,26 +163,33 @@ body { background: #f6f7f9; }
 }
 .pc-group legend { padding: 0; }
 
-.pc-opt {
+/* Each choice is a bordered row; the box is centred on the first line of text. */
+#pre-form .pc-opt {
   display: flex;
   align-items: flex-start;
-  gap: 0.6rem;
-  padding: 0.3rem 0;
+  gap: 0.75rem;
+  margin: 0 0 0.5rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  line-height: 1.5;
   cursor: pointer;
   font-weight: 400;
   color: var(--text-color);
 }
-.pc-group > .pc-opt { display: flex; }
+#pre-form .pc-opt:hover { border-color: var(--accent-color); }
+#pre-form .pc-opt:has(input:checked) { border-color: var(--accent-color); background: #fbf7ec; }
 /* Yes / No and short choices sit side by side */
-.pc-group:has(input[type="radio"]) { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
-.pc-group:has(input[type="radio"]) legend { flex: 0 0 100%; }
+.pc-group:has(input[type="radio"]) { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pc-group:has(input[type="radio"]) legend { flex: 0 0 100%; margin: 0; }
+#pre-form .pc-group:has(input[type="radio"]) .pc-opt { margin: 0; min-width: 6.5rem; }
 
 #pre-form input[type="checkbox"],
 #pre-form input[type="radio"] {
   width: 1.1rem;
   height: 1.1rem;
   padding: 0;
-  margin: 0.2rem 0 0;
+  margin: calc((1.5em - 1.1rem) / 2) 0 0;
   flex: 0 0 auto;
   accent-color: var(--accent-color);
 }
@@ -199,6 +238,21 @@ body { background: #f6f7f9; }
 #pc-status:not(:empty) { padding: 0.75rem 1rem; }
 #pc-status.status-error { background: #fdf0f0; border-left: 3px solid #c0392b; color: #a93226; }
 #pc-status.status-success { background: #f0faf4; border-left: 3px solid #3a8f5e; color: #2d6e47; }
+
+/* Vertical rhythm: one control height, even spacing, inputs level when a label wraps. */
+#pre-form input:not([type="checkbox"], [type="radio"], .pc-honeypot),
+#pre-form select,
+.pc-code { height: 3rem; }
+.pc-row > .pc-field { display: flex; flex-direction: column; }
+.pc-row > .pc-field > input:last-child { margin-top: auto; }
+.pc-row { row-gap: 0; }
+.pc-card > :last-child,
+.pc-cond > :last-child { margin-bottom: 0; }
+.pc-declare + .pc-row { margin-top: 1.25rem; }
+
+/* Date of birth stays level with the nationality list, with or without chosen countries. */
+.pc-row > .pc-field > #date_of_birth:last-child { margin-top: 0; }
+.pc-chips:empty { display: none; }
 
 @media (max-width: 600px) {
   .pc-intro, .pc-card { padding: 1.25rem 1rem; }

@@ -126,6 +126,8 @@
   function updatePhone() {
     var country = phoneCountry.value;
     var brazil = country === 'BR';
+    // The closed field shows only flag and code; the open list also has the country name.
+    document.getElementById('phone_code_label').textContent = flag(country) + ' +' + DIAL[country];
     phoneDdd.hidden = phoneDdd.disabled = !brazil;
     phoneNumber.placeholder = brazil ? '91234-5678' : (country === 'AU' ? '412 345 678' : '');
 
