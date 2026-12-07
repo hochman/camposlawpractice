@@ -87,6 +87,42 @@ body { background: #f6f7f9; }
 }
 .pc-scores .pc-field { min-width: 0; }
 
+.pc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+}
+#pre-form .pc-chips button {
+  width: auto;
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--accent-color);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--primary-color);
+  font: inherit;
+  cursor: pointer;
+}
+
+#pre-form select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fff;
+  font: inherit;
+}
+
+.pc-phone { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+#pre-form .pc-phone select { width: 7.5rem; flex: 0 0 auto; }
+#pre-form .pc-phone input { min-width: 0; margin: 0; }
+#pre-form .pc-phone #phone_ddd { width: 4.2rem; flex: 0 0 auto; }
+#pre-form .pc-phone #phone_ddd[hidden] { display: none; }
+#pre-form .pc-phone #phone { flex: 1 1 9rem; width: auto; }
+
 .pc-group {
   border: 0;
   padding: 0;

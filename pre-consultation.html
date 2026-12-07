@@ -84,13 +84,23 @@
           </div>
           <div class="pc-field">
             <label for="nationality" data-pt="Nacionalidade / cidadania(s)">Nationality / citizenship(s)</label>
-            <input type="text" id="nationality" name="nationality" required>
+            <select id="nationality" aria-describedby="nationality-hint" required>
+              <option value="" data-pt="Selecione um país">Select a country</option>
+            </select>
+            <input type="hidden" name="nationality" id="nationality-value">
+            <p class="pc-note" id="nationality-hint" data-pt="Você pode escolher mais de um.">You can choose more than one.</p>
+            <ul class="pc-chips" id="nationality-chips"></ul>
           </div>
         </div>
         <div class="pc-row">
           <div class="pc-field">
             <label for="phone" data-pt="Telefone de contato">Contact telephone number</label>
-            <input type="tel" id="phone" name="phone" autocomplete="tel" required>
+            <div class="pc-phone">
+              <select id="phone_country" aria-label="Country code"></select>
+              <input type="tel" id="phone_ddd" aria-label="DDD" placeholder="DDD" inputmode="numeric" maxlength="2" hidden disabled>
+              <input type="tel" id="phone" autocomplete="tel-national">
+            </div>
+            <input type="hidden" name="phone" id="phone-value">
           </div>
           <div class="pc-field">
             <label for="email" data-pt="E-mail">Email</label>
@@ -108,11 +118,11 @@
         <h2><span class="pc-num">2</span><span data-pt="Natureza da sua consulta">Nature of your enquiry</span></h2>
         <fieldset class="pc-group">
           <legend data-pt="Indique o tipo de assistência migratória que procura (marque todas que se aplicam):">Please indicate the type of migration assistance you are seeking (tick all that apply):</legend>
-          <label class="pc-opt"><input type="checkbox" name="enquiry_type" value="Skilled migration"><span data-pt="Migração qualificada">Skilled migration</span></label>
-          <label class="pc-opt"><input type="checkbox" name="enquiry_type" value="Partner / family visa"><span data-pt="Visto de parceiro(a) / família">Partner / family visa</span></label>
-          <label class="pc-opt"><input type="checkbox" name="enquiry_type" value="Employer-sponsored visa"><span data-pt="Visto patrocinado por empregador">Employer-sponsored visa</span></label>
-          <label class="pc-opt"><input type="checkbox" name="enquiry_type" value="Student visa"><span data-pt="Visto de estudante">Student visa</span></label>
-          <label class="pc-opt"><input type="checkbox" name="enquiry_type" value="Visitor visa"><span data-pt="Visto de visitante">Visitor visa</span></label>
+          <label class="pc-opt"><input type="checkbox" name="enquiry_type" value="Skilled migration"><span>Skilled migration</span></label>
+          <label class="pc-opt"><input type="checkbox" name="enquiry_type" value="Partner / family visa"><span>Partner / family visa</span></label>
+          <label class="pc-opt"><input type="checkbox" name="enquiry_type" value="Employer-sponsored visa"><span>Employer-sponsored visa</span></label>
+          <label class="pc-opt"><input type="checkbox" name="enquiry_type" value="Student visa"><span>Student visa</span></label>
+          <label class="pc-opt"><input type="checkbox" name="enquiry_type" value="Visitor visa"><span>Visitor visa</span></label>
           <label class="pc-opt"><input type="checkbox" name="enquiry_type" value="Other"><span data-pt="Outro (especifique)">Other (please specify)</span></label>
         </fieldset>
         <div class="pc-field pc-cond" data-show-when="enquiry_type=Other" hidden>
