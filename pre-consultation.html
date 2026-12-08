@@ -84,11 +84,19 @@
           </div>
           <div class="pc-field">
             <label for="nationality" data-pt="Nacionalidade / cidadania(s)">Nationality / citizenship(s)</label>
-            <select id="nationality" required>
+            <select id="nationality" aria-describedby="nationality-hint" required>
               <option value="" data-pt="Selecione um ou mais países">Select one or more countries</option>
             </select>
             <input type="hidden" name="nationality" id="nationality-value">
             <ul class="pc-chips" id="nationality-chips"></ul>
+            <div class="pc-hint" id="nationality-hint">
+              <p data-pt="Tem mais de uma cidadania? Escolha um país e depois abra a lista de novo para adicionar o próximo.">More than one citizenship? Choose a country, then open the list again to add the next one.</p>
+              <p class="pc-example">
+                <span data-pt="Exemplo:">Example:</span>
+                <span class="pc-sample" data-pt="Brasil ×">Brazil ×</span>
+                <span class="pc-sample" data-pt="Itália ×">Italy ×</span>
+              </p>
+            </div>
           </div>
         </div>
         <div class="pc-row">

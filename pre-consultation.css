@@ -254,6 +254,12 @@ body { background: #f6f7f9; }
 .pc-row > .pc-field > #date_of_birth:last-child { margin-top: 0; }
 .pc-chips:empty { display: none; }
 
+.pc-hint { margin-top: 0.5rem; font-size: 0.85rem; color: #555; }
+.pc-hint p { margin: 0; }
+.pc-hint .pc-example { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.35rem; }
+/* Sample only: dashed so it does not look like a chosen country. */
+.pc-sample { padding: 0.1rem 0.6rem; border: 1px dashed var(--accent-color); border-radius: 999px; }
+
 @media (max-width: 600px) {
   .pc-intro, .pc-card { padding: 1.25rem 1rem; }
   .pc-scores { grid-template-columns: repeat(2, 1fr); }
