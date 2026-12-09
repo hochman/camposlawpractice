@@ -83,20 +83,23 @@
             <input type="date" id="date_of_birth" name="date_of_birth" required>
           </div>
           <div class="pc-field">
-            <label for="nationality" data-pt="Nacionalidade / cidadania(s)">Nationality / citizenship(s)</label>
+            <div class="pc-label-row">
+              <label for="nationality"><span data-pt="Nacionalidade / cidadania(s)">Nationality / citizenship(s)</span> <small data-pt="(informe todas)">(list all that apply)</small></label>
+              <button type="button" class="pc-info" aria-label="Help" aria-expanded="false" aria-controls="nationality-hint">i</button>
+              <div class="pc-hint" id="nationality-hint">
+                <p data-pt="Tem mais de uma cidadania? Escolha um país e depois abra a lista de novo para adicionar o próximo.">More than one citizenship? Choose a country, then open the list again to add the next one.</p>
+                <p class="pc-example">
+                  <span data-pt="Exemplo:">Example:</span>
+                  <span class="pc-sample" data-pt="Brasil ×">Brazil ×</span>
+                  <span class="pc-sample" data-pt="Itália ×">Italy ×</span>
+                </p>
+              </div>
+            </div>
             <select id="nationality" aria-describedby="nationality-hint" required>
               <option value="" data-pt="Selecione um ou mais países">Select one or more countries</option>
             </select>
             <input type="hidden" name="nationality" id="nationality-value">
             <ul class="pc-chips" id="nationality-chips"></ul>
-            <div class="pc-hint" id="nationality-hint">
-              <p data-pt="Tem mais de uma cidadania? Escolha um país e depois abra a lista de novo para adicionar o próximo.">More than one citizenship? Choose a country, then open the list again to add the next one.</p>
-              <p class="pc-example">
-                <span data-pt="Exemplo:">Example:</span>
-                <span class="pc-sample" data-pt="Brasil ×">Brazil ×</span>
-                <span class="pc-sample" data-pt="Itália ×">Italy ×</span>
-              </p>
-            </div>
           </div>
         </div>
         <div class="pc-row">
@@ -114,12 +117,45 @@
           </div>
           <div class="pc-field">
             <label for="email" data-pt="E-mail">Email</label>
-            <input type="email" id="email" name="email" autocomplete="email" required>
+            <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error" required>
+            <p class="pc-error" id="email-error" aria-live="polite"></p>
           </div>
         </div>
         <div class="pc-field">
-          <label for="address" data-pt="Endereço">Address</label>
-          <input type="text" id="address" name="address" autocomplete="street-address">
+          <div class="pc-label-row">
+            <label for="address" data-pt="Endereço (rua e número)">Street address</label>
+            <button type="button" class="pc-info" aria-label="Help" aria-expanded="false" aria-controls="address-hint">i</button>
+            <div class="pc-hint" id="address-hint">
+              <p><strong data-pt="Exemplo na Austrália">Example in Australia</strong><br>Unit 3, 12 Example Street<br>Maroochydore, Queensland 4558</p>
+              <p><strong data-pt="Exemplo no Brasil">Example in Brazil</strong><br>Rua Exemplo, 123, apto 45, Centro<br>Campinas, São Paulo 13010-000</p>
+            </div>
+          </div>
+          <input type="text" id="address" name="address" autocomplete="address-line1">
+        </div>
+        <div class="pc-row">
+          <div class="pc-field">
+            <label for="address_country" data-pt="País">Country</label>
+            <select id="address_country">
+              <option value="" data-pt="Selecione um país">Select a country</option>
+            </select>
+            <input type="hidden" name="address_country" id="address-country-value">
+          </div>
+          <div class="pc-field">
+            <label for="address_state" data-pt="Estado">State</label>
+            <input type="text" id="address_state" name="address_state" list="state-list" autocomplete="off">
+            <datalist id="state-list"></datalist>
+          </div>
+        </div>
+        <div class="pc-row">
+          <div class="pc-field">
+            <label for="address_city" data-pt="Cidade / bairro">City / suburb</label>
+            <input type="text" id="address_city" name="address_city" list="city-list" autocomplete="off">
+            <datalist id="city-list"></datalist>
+          </div>
+          <div class="pc-field">
+            <label for="postcode" data-pt="CEP / código postal">Postcode</label>
+            <input type="text" id="postcode" name="address_postcode" autocomplete="postal-code">
+          </div>
         </div>
       </section>
 
@@ -171,6 +207,19 @@
           <label class="pc-opt"><input type="radio" name="previously_held_au_visa" value="Yes"><span data-pt="Sim">Yes</span></label>
           <label class="pc-opt"><input type="radio" name="previously_held_au_visa" value="No"><span data-pt="Não">No</span></label>
         </fieldset>
+
+        <!-- One block of questions per Australian visa held before -->
+        <div class="pc-cond" data-show-when="previously_held_au_visa=Yes" hidden>
+          <div class="pc-field">
+            <label for="visa_count" data-pt="Quantos vistos australianos você já teve?">How many Australian visas have you held before?</label>
+            <select id="visa_count" name="previous_visa_count" required>
+              <option value="" data-pt="Selecione">Select</option>
+              <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+              <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+            </select>
+          </div>
+          <div id="visa-blocks"></div>
+        </div>
 
         <fieldset class="pc-group">
           <legend data-pt="Você já teve um visto australiano, ou de outro país, negado ou cancelado?">Have you ever had an Australian visa, or a visa issued by another country, refused or cancelled?</legend>
@@ -349,6 +398,57 @@
       <p data-pt="Recebemos o seu formulário. Entraremos em contato por e-mail antes da sua consulta, se necessário.">We have received your form. We will contact you by email before your consultation if anything further is needed.</p>
     </section>
   </main>
+
+  <template id="visa-template">
+    <section class="pc-visa">
+      <h3 data-pt="Visto {n}">Visa {n}</h3>
+      <div class="pc-field">
+        <label for="visa_{n}_type" data-pt="Qual visto?">Which visa?</label>
+        <input type="text" id="visa_{n}_type" name="visa_{n}_type" data-pt-placeholder="Subclasse ou tipo, ex.: 500 (estudante)" placeholder="Subclass or type, e.g. 500 (student)">
+      </div>
+      <div class="pc-row">
+        <div class="pc-field">
+          <label for="visa_{n}_applied" data-pt="Data do pedido do visto">Visa application date</label>
+          <input type="date" id="visa_{n}_applied" name="visa_{n}_application_date">
+        </div>
+        <div class="pc-field">
+          <label for="visa_{n}_granted" data-pt="Data em que o visto foi concedido (granted)">Date the visa was granted</label>
+          <input type="date" id="visa_{n}_granted" name="visa_{n}_granted_date">
+        </div>
+      </div>
+      <div class="pc-row">
+        <div class="pc-field">
+          <label for="visa_{n}_arrived" data-pt="Data de chegada na Austrália">Date you arrived in Australia</label>
+          <input type="date" id="visa_{n}_arrived" name="visa_{n}_arrival_date">
+        </div>
+        <div class="pc-field">
+          <label for="visa_{n}_left" data-pt="Data de saída da Austrália">Date you left Australia</label>
+          <input type="date" id="visa_{n}_left" name="visa_{n}_departure_date">
+        </div>
+      </div>
+      <fieldset class="pc-group">
+        <legend data-pt="Tinha dependentes?">Did you have dependants?</legend>
+        <label class="pc-opt"><input type="radio" name="visa_{n}_dependants" value="Yes"><span data-pt="Sim">Yes</span></label>
+        <label class="pc-opt"><input type="radio" name="visa_{n}_dependants" value="No"><span data-pt="Não">No</span></label>
+      </fieldset>
+      <fieldset class="pc-group">
+        <legend data-pt="Havia algum processo judicial contra você nessa época?">Were there any legal proceedings against you at that time?</legend>
+        <label class="pc-opt"><input type="radio" name="visa_{n}_proceedings" value="Yes"><span data-pt="Sim">Yes</span></label>
+        <label class="pc-opt"><input type="radio" name="visa_{n}_proceedings" value="No"><span data-pt="Não">No</span></label>
+      </fieldset>
+      <fieldset class="pc-group pc-cond" data-show-when="visa_{n}_proceedings=Yes" hidden>
+        <legend data-pt="Onde ocorreu o processo?">Where did the proceedings take place?</legend>
+        <label class="pc-opt"><input type="radio" name="visa_{n}_proceedings_place" value="Onshore (in Australia)"><span data-pt="Onshore (na Austrália)">Onshore (in Australia)</span></label>
+        <label class="pc-opt"><input type="radio" name="visa_{n}_proceedings_place" value="Offshore (outside Australia)"><span data-pt="Offshore (fora da Austrália)">Offshore (outside Australia)</span></label>
+        <label class="pc-opt"><input type="radio" name="visa_{n}_proceedings_place" value="Both"><span data-pt="Ambos">Both</span></label>
+      </fieldset>
+      <fieldset class="pc-group pc-cond" data-show-when="visa_{n}_proceedings=Yes" hidden>
+        <legend data-pt="Essas empresas eram diretamente relacionadas à(s) empresa(s) em que você trabalhou?">Were those companies directly related to the company or companies you worked for?</legend>
+        <label class="pc-opt"><input type="radio" name="visa_{n}_proceedings_related" value="Yes"><span data-pt="Sim">Yes</span></label>
+        <label class="pc-opt"><input type="radio" name="visa_{n}_proceedings_related" value="No"><span data-pt="Não">No</span></label>
+      </fieldset>
+    </section>
+  </template>
 
   <footer>
     <p>&copy; <span id="year"></span> Campos Law Practice. All rights reserved.</p>

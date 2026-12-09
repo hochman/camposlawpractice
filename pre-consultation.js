@@ -8,8 +8,8 @@
   document.getElementById('year').textContent = new Date().getFullYear();
 
   // ---------- language (EN / PT) ----------
-  var texts = document.querySelectorAll('[data-pt]');
-  var placeholders = document.querySelectorAll('[data-pt-placeholder]');
+  var texts = Array.prototype.slice.call(document.querySelectorAll('[data-pt]'));
+  var placeholders = Array.prototype.slice.call(document.querySelectorAll('[data-pt-placeholder]'));
   texts.forEach(function (el) { el.dataset.en = el.textContent; });
   placeholders.forEach(function (el) { el.dataset.enPlaceholder = el.placeholder; });
 
@@ -165,11 +165,134 @@
   var EMAIL_RE = /^[A-Za-z0-9_%+'-]+(\.[A-Za-z0-9_%+'-]+)*@([A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,}$/;
   var emailInput = document.getElementById('email');
 
-  function updateEmail() {
-    var value = emailInput.value;
-    emailInput.setCustomValidity(EMAIL_RE.test(value) ? '' : MESSAGES[lang][value ? 'email' : 'required']);
+  var emailError = document.getElementById('email-error');
+  var showEmailError = false;
+  var emailTimer;
+
+  // Says what is wrong, most specific first. Returns '' when the address is fine.
+  function emailProblem(value) {
+    var pt = lang === 'pt';
+    var say = function (en, ptText) { return pt ? ptText : en; };
+    if (!value) return MESSAGES[lang].required;
+    if (EMAIL_RE.test(value)) return '';
+    var parts = value.split('@');
+    if (/\s/.test(value)) return say('The email cannot contain spaces.', 'O e-mail não pode ter espaços.');
+    if (parts.length === 1) return say('The "@" is missing.', 'Falta o "@".');
+    if (parts.length > 2) return say('Use only one "@".', 'Use apenas um "@".');
+    if (!parts[0]) return say('Something is missing before the "@".', 'Falta o nome antes do "@".');
+    if (!parts[1]) return say('The domain is missing after the "@" (e.g. gmail.com).', 'Falta o domínio depois do "@" (ex.: gmail.com).');
+    if (value.indexOf('..') !== -1) return say('There are two dots in a row.', 'Há dois pontos seguidos.');
+    if (/^\.|\.$/.test(parts[0]) || /^\.|\.$/.test(parts[1])) return say('A dot is in the wrong place.', 'Há um ponto no lugar errado.');
+    if (parts[1].indexOf('.') === -1) return say('The domain is incomplete (e.g. .com or .com.au).', 'O domínio está incompleto (ex.: .com ou .com.br).');
+    if (!/\.[A-Za-z]{2,}$/.test(parts[1])) return say('The ending needs at least 2 letters (e.g. .com).', 'O final precisa de pelo menos 2 letras (ex.: .com).');
+    return say('There is a character that is not allowed.', 'Há um caractere não permitido.');
   }
-  emailInput.addEventListener('input', updateEmail);
+
+  function updateEmail() {
+    var problem = emailProblem(emailInput.value);
+    emailInput.setCustomValidity(problem);
+    var visible = showEmailError && problem !== '';
+    emailError.textContent = visible ? (emailInput.value ? (lang === 'pt' ? 'E-mail inválido. ' : 'Invalid email. ') : '') + problem : '';
+    emailInput.setAttribute('aria-invalid', String(visible));
+  }
+
+  function revealEmailError() {
+    clearTimeout(emailTimer);
+    showEmailError = true;
+    updateEmail();
+  }
+
+  // Show it on leaving the field, or after a short pause in typing.
+  emailInput.addEventListener('input', function () {
+    clearTimeout(emailTimer);
+    updateEmail();
+    emailTimer = setTimeout(function () { if (emailInput.value) revealEmailError(); }, 800);
+  });
+  emailInput.addEventListener('blur', function () { if (emailInput.value) revealEmailError(); });
+  emailInput.addEventListener('invalid', revealEmailError);
+
+  // ---------- address: country, state and city suggestions ----------
+  // Free public sources, no key: IBGE for Brazil, CountriesNow elsewhere. Only the chosen
+  // country and state are sent. If a source fails, the client can still type freely.
+  var addressCountry = document.getElementById('address_country');
+  var stateInput = document.getElementById('address_state');
+  var cityInput = document.getElementById('address_city');
+  var IBGE = 'https://servicodados.ibge.gov.br/api/v1/localidades/estados';
+  var COUNTRIES_NOW = 'https://countriesnow.space/api/v0.1/countries/';
+  var brazilStates = {};
+
+  function renderAddressCountries() {
+    var selected = addressCountry.value;
+    addressCountry.options.length = 1;
+    CODES.slice()
+      .sort(function (x, y) { return countryName(x, lang).localeCompare(countryName(y, lang), lang); })
+      .forEach(function (code) { addressCountry.add(new Option(countryName(code, lang), code)); });
+    addressCountry.value = selected;
+  }
+
+  function fillList(id, names) {
+    var list = document.getElementById(id);
+    list.textContent = '';
+    names.forEach(function (name) {
+      var option = document.createElement('option');
+      option.value = name;
+      list.appendChild(option);
+    });
+  }
+
+  function getJson(url) {
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    });
+  }
+
+  function loadStates() {
+    var code = addressCountry.value;
+    fillList('state-list', []);
+    fillList('city-list', []);
+    if (!code) return;
+    var request = code === 'BR'
+      ? getJson(IBGE + '?orderBy=nome').then(function (states) {
+          return states.map(function (s) { brazilStates[s.nome] = s.sigla; return s.nome; });
+        })
+      : getJson(COUNTRIES_NOW + 'states/q?country=' + encodeURIComponent(countryName(code, 'en')))
+          .then(function (body) { return body.data.states.map(function (s) { return s.name; }); });
+    // Ignore a late answer for a country that is no longer selected.
+    request.then(function (names) { if (addressCountry.value === code) fillList('state-list', names); })
+      .catch(function () {});
+  }
+
+  function loadCities() {
+    var code = addressCountry.value;
+    var state = stateInput.value.trim();
+    fillList('city-list', []);
+    if (!code || !state) return;
+    var request;
+    if (code === 'BR') {
+      if (!brazilStates[state]) return;
+      request = getJson(IBGE + '/' + brazilStates[state] + '/municipios?orderBy=nome')
+        .then(function (cities) { return cities.map(function (c) { return c.nome; }); });
+    } else {
+      request = getJson(COUNTRIES_NOW + 'state/cities/q?country=' + encodeURIComponent(countryName(code, 'en')) +
+        '&state=' + encodeURIComponent(state)).then(function (body) { return body.data; });
+    }
+    request.then(function (names) {
+      if (addressCountry.value === code && stateInput.value.trim() === state) fillList('city-list', names);
+    }).catch(function () {});
+  }
+
+  addressCountry.addEventListener('change', function () {
+    stateInput.value = '';
+    cityInput.value = '';
+    document.getElementById('address-country-value').value =
+      addressCountry.value ? countryName(addressCountry.value, 'en') : '';
+    loadStates();
+  });
+  stateInput.addEventListener('change', function () {
+    cityInput.value = '';
+    loadCities();
+  });
 
   function setLang(next) {
     lang = next;
@@ -185,6 +308,7 @@
     renderPhoneCountries();
     updatePhone();
     updateEmail();
+    renderAddressCountries();
   }
   document.getElementById('en-btn').addEventListener('click', function () { setLang('en'); });
   document.getElementById('pt-btn').addEventListener('click', function () { setLang('pt'); });
@@ -192,7 +316,7 @@
   // ---------- conditional questions ----------
   function isSelected(name, value) {
     return Array.prototype.some.call(form.querySelectorAll('[name="' + name + '"]'), function (i) {
-      return i.checked && i.value === value;
+      return i.checked && !i.disabled && i.value === value;
     });
   }
 
@@ -207,6 +331,36 @@
   }
   form.addEventListener('change', updateConditionals);
   updateConditionals();
+
+  // ---------- previous Australian visas: one block of questions per visa ----------
+  var visaCount = document.getElementById('visa_count');
+  var visaBlocks = document.getElementById('visa-blocks');
+  var visaTemplate = document.getElementById('visa-template');
+
+  function addVisaBlock(n) {
+    var holder = document.createElement('div');
+    holder.innerHTML = visaTemplate.innerHTML.replace(/\{n\}/g, n);
+    var section = holder.firstElementChild;
+    section.querySelectorAll('[data-pt]').forEach(function (el) {
+      el.dataset.en = el.textContent;
+      el.textContent = lang === 'pt' ? el.dataset.pt : el.dataset.en;
+      texts.push(el);
+    });
+    section.querySelectorAll('[data-pt-placeholder]').forEach(function (el) {
+      el.dataset.enPlaceholder = el.placeholder;
+      if (lang === 'pt') el.placeholder = el.dataset.ptPlaceholder;
+      placeholders.push(el);
+    });
+    visaBlocks.appendChild(section);
+  }
+
+  visaCount.addEventListener('change', function () {
+    var wanted = parseInt(visaCount.value, 10) || 0;
+    // Keep what was already typed: only add blocks at the end or remove from the end.
+    while (visaBlocks.children.length > wanted) visaBlocks.lastElementChild.remove();
+    while (visaBlocks.children.length < wanted) addVisaBlock(visaBlocks.children.length + 1);
+    updateConditionals();
+  });
 
   // ---------- declaration date (today, local time) ----------
   var d = new Date();
@@ -227,6 +381,19 @@
   renderPhoneCountries();
   updatePhone();
   updateEmail();
+
+  renderAddressCountries();
+
+  // ---------- info bubbles: tap to open, tap elsewhere or Esc to close ----------
+  var infoButtons = document.querySelectorAll('.pc-info');
+  function openInfo(target) {
+    infoButtons.forEach(function (button) {
+      var open = button === target && button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(open));
+    });
+  }
+  document.addEventListener('click', function (event) { openInfo(event.target); });
+  document.addEventListener('keydown', function (event) { if (event.key === 'Escape') openInfo(null); });
 
   // ---------- submit ----------
   function showStatus(msg, type) {
