@@ -420,7 +420,7 @@
     form.reset();
     visaBlocks.textContent = '';
     setLang(state.lang === 'pt' ? 'pt' : 'en');
-    chosen = state.nationality.slice();
+    chosen = state.nationality.filter(function (c) { return /^[A-Z]{2}$/.test(c); });
     renderCountries();
     phoneCountry.value = state.phone[0];
     phoneDdd.value = state.phone[1];

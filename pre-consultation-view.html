@@ -41,9 +41,12 @@
 
       // Accepts the whole e-mail: finds the code and ignores line breaks and quote marks.
       function decode(text) {
-        var match = text.match(/\[CLP1:([^\]]+)\]/);
-        if (!match) throw new Error('not found');
-        var binary = atob(match[1].replace(/[^A-Za-z0-9+\/=]/g, ''));
+        // Prefer the full [CLP1:...] marker; otherwise accept a bare code pasted without it.
+        var match = text.match(/\[?CLP1:([^\]]+)\]?/);
+        var raw = match ? match[1] : text;
+        var clean = raw.replace(/[^A-Za-z0-9+\/=]/g, '');
+        if (clean.length < 20) throw new Error('not found');
+        var binary = atob(clean);
         var bytes = Uint8Array.from(binary, function (c) { return c.charCodeAt(0); });
         return JSON.parse(new TextDecoder().decode(bytes));
       }
@@ -63,7 +66,7 @@
         } catch (e) {
           frame.hidden = true;
           print.disabled = true;
-          message.textContent = 'Código não encontrado ou incompleto. Copie desde [CLP1: até o ] final.';
+          message.textContent = 'Código não encontrado ou incompleto. Copie desde [CLP1: até o ] final. (' + (e && e.message || e) + ')';
         }
       });
 
