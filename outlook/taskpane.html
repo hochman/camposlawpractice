@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Ver formulário | Campos Law Practice</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body { display: flex; flex-direction: column; font-family: Lato, Arial, sans-serif; color: #0f1b33; }
+    .bar { padding: 0.5rem; }
+    button { margin-right: 0.5rem; padding: 0.5rem 0.9rem; border: 0; border-radius: 4px; background: #c9a24d; color: #fff; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: 0.5; cursor: default; }
+    #message { margin: 0.5rem 0 0; min-height: 1.2em; font-size: 0.9rem; }
+    iframe { flex: 1; width: 100%; border: 0; }
+    iframe[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <button type="button" id="expand" disabled>Abrir maior</button>
+    <button type="button" id="print" disabled>Imprimir / PDF</button>
+    <p id="message" role="status">Carregando...</p>
+  </div>
+  <iframe id="form-frame" title="Formulário preenchido" hidden></iframe>
+  <script src="taskpane.js"></script>
+</body>
+</html>
