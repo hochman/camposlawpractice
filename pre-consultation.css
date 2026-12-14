@@ -329,3 +329,22 @@ body { background: #f6f7f9; }
   .pc-intro, .pc-card { padding: 1.25rem 1rem; }
   .pc-scores { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* Read-only view of a received form, and printing it. */
+.pc-viewing .top-header,
+.pc-viewing footer,
+.pc-viewing .pc-intro p,
+.pc-viewing .pc-info,
+.pc-viewing .pc-submit { display: none; }
+.pc-viewing #pre-form input,
+.pc-viewing #pre-form select:not(#phone_country),
+.pc-viewing #pre-form textarea { color: #111; -webkit-text-fill-color: #111; opacity: 1; }
+.pc-viewing #pre-form ::placeholder { color: transparent; -webkit-text-fill-color: transparent; }
+
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #fff; }
+  .pc-wrap { margin: 0; max-width: none; }
+  .pc-intro, .pc-card { box-shadow: none; }
+  .pc-field, .pc-group, .pc-opt, .pc-card h2 { break-inside: avoid; }
+}

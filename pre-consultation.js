@@ -395,6 +395,65 @@
   document.addEventListener('click', function (event) { openInfo(event.target); });
   document.addEventListener('keydown', function (event) { if (event.key === 'Escape') openInfo(null); });
 
+  // ---------- viewer code: lets the practice see the form as the client filled it ----------
+  // The code travels inside the submission and is read by pre-consultation-view.html.
+  function viewerCode() {
+    var fields = [];
+    new FormData(form).forEach(function (value, name) {
+      if (name.charAt(0) !== '_' && value !== '') fields.push([name, value]);
+    });
+    var state = {
+      lang: lang,
+      nationality: chosen,
+      phone: [phoneCountry.value, phoneDdd.value, phoneNumber.value],
+      addressCountry: addressCountry.value,
+      fields: fields
+    };
+    var bytes = new TextEncoder().encode(JSON.stringify(state));
+    var binary = '';
+    bytes.forEach(function (b) { binary += String.fromCharCode(b); });
+    return '[CLP1:' + btoa(binary) + ']';
+  }
+
+  // Fills the form from a decoded code and makes it read-only.
+  window.pcRestore = function (state) {
+    form.reset();
+    visaBlocks.textContent = '';
+    setLang(state.lang === 'pt' ? 'pt' : 'en');
+    chosen = state.nationality.slice();
+    renderCountries();
+    phoneCountry.value = state.phone[0];
+    phoneDdd.value = state.phone[1];
+    phoneNumber.value = state.phone[2];
+    updatePhone();
+    addressCountry.value = state.addressCountry;
+
+    var count = state.fields.filter(function (f) { return f[0] === 'previous_visa_count'; })[0];
+    if (count) {
+      for (var n = 1; n <= Math.min(parseInt(count[1], 10) || 0, 10); n++) addVisaBlock(n);
+    }
+    var controls = Array.prototype.slice.call(form.elements);
+    state.fields.forEach(function (field) {
+      controls.forEach(function (el) {
+        if (el.name !== field[0] || el.type === 'hidden') return;
+        if (el.type === 'radio' || el.type === 'checkbox') {
+          if (el.value === field[1]) el.checked = true;
+        } else {
+          el.value = field[1];
+        }
+      });
+    });
+    // Parents come before the questions that depend on them, so one pass is enough.
+    updateConditionals();
+
+    document.body.classList.add('pc-viewing');
+    form.querySelectorAll('input, select, textarea, button').forEach(function (el) { el.disabled = true; });
+    form.querySelectorAll('textarea').forEach(function (el) {
+      el.style.height = 'auto';
+      el.style.height = (el.scrollHeight + 4) + 'px';
+    });
+  };
+
   // ---------- submit ----------
   function showStatus(msg, type) {
     statusEl.className = type ? 'status-' + type : '';
@@ -411,12 +470,15 @@
     }
 
     var data = new FormData(form);
+    var code = viewerCode();
     // Checkbox groups arrive as one readable, comma-separated answer.
     ['enquiry_type', 'objectives'].forEach(function (name) {
       var values = data.getAll(name);
       data.delete(name);
       if (values.length) data.set(name, values.join(', '));
     });
+
+    data.set('viewer_code', code);
 
     submitBtn.disabled = true;
     showStatus(MESSAGES[lang].sending, '');

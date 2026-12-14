@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Visualizar formulário recebido | Campos Law Practice</title>
+  <link rel="icon" href="img/clp.ico">
+  <style>
+    body { margin: 0; font-family: Lato, Arial, sans-serif; background: #f6f7f9; color: #0f1b33; }
+    .box { max-width: 820px; margin: 0 auto; padding: 1.5rem 1rem; }
+    h1 { font-size: 1.4rem; margin: 0 0 0.5rem; }
+    textarea { box-sizing: border-box; width: 100%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 4px; font: 0.9rem monospace; }
+    button { margin: 0.5rem 0.5rem 0 0; padding: 0.7rem 1.25rem; border: 0; border-radius: 4px; background: #c9a24d; color: #fff; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: 0.5; cursor: default; }
+    #message { color: #a93226; min-height: 1.2em; }
+    iframe { display: block; width: 100%; border: 0; }
+    iframe[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Visualizar formulário recebido</h1>
+    <p>Abra o e-mail, copie o campo <strong>viewer_code</strong> (ou o e-mail inteiro) e cole abaixo. Nada é enviado nem salvo: tudo acontece no seu navegador.</p>
+    <textarea id="code" rows="4" placeholder="[CLP1:...]" autocomplete="off" spellcheck="false"></textarea>
+    <button type="button" id="show" disabled>Mostrar formulário</button>
+    <button type="button" id="print" disabled>Imprimir / salvar PDF</button>
+    <p id="message" role="status"></p>
+  </div>
+  <iframe id="form-frame" title="Formulário preenchido" hidden></iframe>
+
+  <script>
+    (function () {
+      var frame = document.getElementById('form-frame');
+      var show = document.getElementById('show');
+      var print = document.getElementById('print');
+      var message = document.getElementById('message');
+
+      frame.addEventListener('load', function () { show.disabled = false; });
+      frame.src = 'pre-consultation.html';
+
+      // Accepts the whole e-mail: finds the code and ignores line breaks and quote marks.
+      function decode(text) {
+        var match = text.match(/\[CLP1:([^\]]+)\]/);
+        if (!match) throw new Error('not found');
+        var binary = atob(match[1].replace(/[^A-Za-z0-9+\/=]/g, ''));
+        var bytes = Uint8Array.from(binary, function (c) { return c.charCodeAt(0); });
+        return JSON.parse(new TextDecoder().decode(bytes));
+      }
+
+      function fit() {
+        frame.style.height = frame.contentDocument.body.scrollHeight + 40 + 'px';
+      }
+
+      show.addEventListener('click', function () {
+        try {
+          var state = decode(document.getElementById('code').value);
+          frame.hidden = false;
+          frame.contentWindow.pcRestore(state);
+          fit();
+          print.disabled = false;
+          message.textContent = '';
+        } catch (e) {
+          frame.hidden = true;
+          print.disabled = true;
+          message.textContent = 'Código não encontrado ou incompleto. Copie desde [CLP1: até o ] final.';
+        }
+      });
+
+      print.addEventListener('click', function () { frame.contentWindow.print(); });
+    })();
+  </script>
+</body>
+</html>
